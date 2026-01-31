@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOL BAKERY - ものづくり補助金 事業計画ドラフト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #FDFBF7; color: #4A4A4A; }
+        .bakery-accent { color: #D97706; } /* Amber-600 */
+        .bakery-bg { background-color: #FFFBEB; } /* Amber-50 */
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 350px; 
+        }
+        .tab-active { border-bottom: 3px solid #D97706; color: #D97706; font-weight: bold; }
+        .tab-inactive { color: #9CA3AF; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+    <!-- Chosen Palette: Warm Bakery Tones (Neutrals, Amber/Gold accents) for a clean, professional, yet organic feel. -->
+    <!-- Application Structure Plan: Dashboard layout. Top section for critical alerts (missing docs). Main body uses a Tabbed interface to separate the narrative (Draft Text) from the quantitative (Financials/Budget). This facilitates iterative editing. -->
+    <!-- Visualization & Content Choices: 
+         1. Alert Box: High priority for missing documents (User Request).
+         2. SWOT Grid: Visualizes the "Information Gathering" PDF content.
+         3. Line Chart: Demonstrates the "Value Added Productivity" requirement (Essential for Subsidy).
+         4. Doughnut Chart: Visualizes the investment balance (Equipment vs. Ancillary).
+         5. Text Areas: Pre-filled with drafted text based on "Winning Tips" logic (Innovation, Specificity).
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-gray-800 tracking-tight">SOL BAKERY <span class="text-sm font-normal text-gray-500 ml-2">ものづくり補助金 申請ドラフト</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-right hidden sm:block">
+                        <p class="font-semibold text-gray-700">申請ステータス: 準備中</p>
+                        <p class="text-xs text-green-600">G-Biz ID プライム取得済み</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- CRITICAL ALERT: Missing Documents -->
+        <!-- Justification: User specifically asked to list these missing items. -->
+        <div id="missing-docs-alert" class="bg-red-50 border-l-4 border-red-500 p-4 mb-8 rounded-r shadow-sm">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl">⚠️</span>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-lg leading-6 font-medium text-red-800">申請に向けた重要アクション（未提出書類）</h3>
+                    <p class="text-sm text-red-700 mt-2">
+                        以下の書類が手元にありません。申請日までに必ず税理士様等にご依頼の上、お取り揃えください。
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-red-700 mt-2 font-bold">
+                        <li>決算書（直近2期分・全ページ）</li>
+                        <li>法人事業概況説明書（直近2期分）</li>
+                        <li>労働者名簿（最新のもの・雇用保険加入者数確認用）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Introduction Section -->
+        <section class="mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">計画書策定ダッシュボード</h2>
+            <p class="text-gray-600">
+                添付いただいたノートブック（見積書）、市場調査資料、および「ものづくり補助金攻略」資料に基づき作成した事業計画の草案です。
+                左側のタブでセクションを切り替え、内容を確認・編集してください。
+                <br><span class="text-xs text-gray-500">※ドラフト内容は、補助金採択のポイントである「革新性」と「実現可能性」を強調する構成にしています。</span>
+            </p>
+        </section>
+
+        <!-- Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Interactive Draft Builder (2/3 width) -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Tabs -->
+                <div class="border-b border-gray-200">
+                    <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                        <button onclick="switchTab('overview')" id="tab-overview" class="tab-active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                            1. その1：企業概要・現状
+                        </button>
+                        <button onclick="switchTab('project')" id="tab-project" class="tab-inactive whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                            2. その2：将来の展望・計画
+                        </button>
+                        <button onclick="switchTab('swot')" id="tab-swot" class="tab-inactive whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                            3. 分析 (SWOT)
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Tab Content: Overview -->
+                <div id="content-overview" class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-amber-500 pl-3">会社概要と強み (ドラフト)</h3>
+                    <div class="space-y-4">
+                        <div class="group">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">事業概要・これまでの実績</label>
+                            <textarea class="w-full h-40 p-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500 text-sm leading-relaxed" readonly>
+当社は岡山県里庄町に位置する、地域密着型かつ広域集客力を持つベーカリー「SOL BAKERY」です。
+オーナーシェフ重冨朋子は「TVチャンピオン 全国パン職人選手権」優勝、「カレーパングランプリ2023」金賞など多数の受賞歴を有し、その技術力と「餃子パン」等の独創的な商品開発力により、県外からも多くの顧客が訪れる「デスティネーション（目的地）店舗」としての地位を確立しています。
+現在、店舗の行列や「爆買い」現象が発生しており、需要に対して供給が追いつかない状況が恒常化しております。
+                            </textarea>
+                            <p class="text-xs text-gray-500 mt-1">💡 ポイント: 「技術力」と「客観的な評価（受賞歴）」を冒頭で示し、遂行能力をアピールします。</p>
+                        </div>
+
+                        <div class="group">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">現在の課題 (Why Now?)</label>
+                            <textarea class="w-full h-32 p-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500 text-sm leading-relaxed" readonly>
+【課題：職人技術への過度な依存と生産限界】
+現在、高度な成形技術や焼成管理を要する商品が多く、製造工程が熟練スタッフ（特に代表者）に集中しています。これにより、以下のボトルネックが発生しています。
+1. 製造時間の長時間化による労働環境への負荷。
+2. 売り切れによる機会損失の発生。
+3. 新商品開発のための時間が確保できない（技術の継承が進まない）。
+                            </textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Project (The Innovation) -->
+                <div id="content-project" class="hidden bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-amber-500 pl-3">補助事業計画 (革新的な取り組み)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-amber-50 p-4 rounded-md border border-amber-200 mb-4">
+                            <h4 class="font-bold text-amber-800 text-sm">導入予定設備（見積書ノートより）</h4>
+                            <p class="text-xs text-amber-700 mb-2">※具体的な型番・金額は添付の見積書原本を参照して正式に入力します。</p>
+                            <ul id="equipment-list" class="list-disc list-inside text-sm text-gray-700">
+                                <!-- JS populated -->
+                            </ul>
+                        </div>
+
+                        <div class="group">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">課題解決と「革新性」のアピール</label>
+                            <textarea class="w-full h-48 p-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500 text-sm leading-relaxed" readonly>
+【本事業での取り組み：高度生産設備の導入による「職人技の標準化」と「新価値創造」】
+最新の製パン機器（上記見積参照）を導入し、以下の革新を実現します。
+
+1. **生産プロセスの革新（生産性向上）**:
+   従来、熟練職人の「勘」に頼っていた生地の発酵管理や焼成工程を、高精度なデジタル制御機器に置き換えます。これにより、非熟練スタッフでも均一な高品質パンの製造が可能となり、代表者の作業時間を30%削減します。
+
+2. **新製品・新サービスの開発**:
+   創出された余力を活かし、これまで手間がかかりすぎて量産できなかった「高付加価値ヴィエノワズリー」や「冷凍配送可能なギフトパン」等の新ラインナップを開発。地域内他社にはない圧倒的な品揃え（SKU数増加）を実現します。
+                            </textarea>
+                            <div class="mt-2 flex gap-2">
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">加点項目: 賃上げ表明予定</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">重点: 生産性向上</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: SWOT -->
+                <div id="content-swot" class="hidden bg-white rounded-lg shadow p-6">
+                     <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-amber-500 pl-3">事業環境分析 (SWOT)</h3>
+                     <p class="text-sm text-gray-600 mb-4">「情報収集」資料に基づく、SOL BAKERYの強みと機会の分析です。審査員はこの「強み」を活かして「機会」を掴むストーリーを評価します。</p>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <!-- Strengths -->
+                         <div class="bg-red-50 p-4 rounded border border-red-100">
+                             <h4 class="font-bold text-red-800 mb-2 flex items-center">
+                                 <span class="bg-red-200 text-red-800 px-2 py-0.5 rounded text-xs mr-2">Strong</span> 強み
+                             </h4>
+                             <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                 <li>圧倒的な受賞歴（TVチャンピオン、カレーパングランプリ金賞）</li>
+                                 <li>「餃子パン」等のユニークな商品開発力</li>
+                                 <li>県外からも集客できるブランド力</li>
+                                 <li>G-Biz IDプライム取得済み（事務処理能力）</li>
+                             </ul>
+                         </div>
+
+                         <!-- Weaknesses -->
+                         <div class="bg-blue-50 p-4 rounded border border-blue-100">
+                             <h4 class="font-bold text-blue-800 mb-2 flex items-center">
+                                 <span class="bg-blue-200 text-blue-800 px-2 py-0.5 rounded text-xs mr-2">Weakness</span> 弱み
+                             </h4>
+                             <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                 <li>属人的な製造プロセス（職人依存）</li>
+                                 <li>人気による製造キャパシティの限界</li>
+                                 <li>（推測）バックオフィス業務の負担</li>
+                             </ul>
+                         </div>
+
+                         <!-- Opportunities -->
+                         <div class="bg-green-50 p-4 rounded border border-green-100">
+                             <h4 class="font-bold text-green-800 mb-2 flex items-center">
+                                 <span class="bg-green-200 text-green-800 px-2 py-0.5 rounded text-xs mr-2">Opportunity</span> 機会
+                             </h4>
+                             <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                 <li>「リベンジ消費/旅行需要」による来店増</li>
+                                 <li>高付加価値パン（高級食パン以降のトレンド）への需要</li>
+                                 <li>EC/冷凍パン市場の拡大</li>
+                             </ul>
+                         </div>
+
+                         <!-- Threats -->
+                         <div class="bg-gray-100 p-4 rounded border border-gray-200">
+                             <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                                 <span class="bg-gray-300 text-gray-800 px-2 py-0.5 rounded text-xs mr-2">Threat</span> 脅威
+                             </h4>
+                             <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                 <li>原材料（小麦・バター）価格の高騰</li>
+                                 <li>光熱費の高騰</li>
+                                 <li>人手不足・最低賃金の上昇</li>
+                             </ul>
+                         </div>
+                     </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Data Visuals & Logic (1/3 width) -->
+            <div class="space-y-6">
+                
+                <!-- Financial Growth Chart -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h4 class="text-sm font-bold text-gray-700 mb-2">付加価値額の成長要件 (必須)</h4>
+                    <p class="text-xs text-gray-500 mb-4">補助金採択には、事業終了後3〜5年で付加価値額 年率平均3%以上の向上が必須です。</p>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Budget Allocation -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h4 class="text-sm font-bold text-gray-700 mb-2">投資予算配分 (概算イメージ)</h4>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 text-center">
+                        ※補助率: 1/2 または 2/3 (従業員数・枠による)<br>
+                        詳細は公募要領を確認
+                    </div>
+                </div>
+
+                <!-- Winning Tips -->
+                <div class="bg-amber-100 rounded-lg p-4 border border-amber-200">
+                    <h4 class="text-sm font-bold text-amber-900 mb-2">💡 採択率UPの勘所 (参考資料より)</h4>
+                    <ul class="text-xs text-amber-900 space-y-2">
+                        <li class="flex items-start">
+                            <span class="mr-2">•</span>
+                            <span><strong>革新性は相対的:</strong> 「世界初」である必要はありません。この地域、この業種で「SOL BAKERYがやること」が新しければOKです。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2">•</span>
+                            <span><strong>購入だけではNG:</strong> 単なる機械の買い替え（更新）は対象外。「新商品の開発」や「圧倒的な生産性向上」のストーリーが必須です。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2">•</span>
+                            <span><strong>加点項目:</strong> 「賃上げ計画」の表明はほぼ必須です。労働者名簿が必要なのはこの計算のためです。</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">SOL BAKERY 補助金申請サポートツール</p>
+            <p class="text-xs text-gray-400 mt-2">Generated based on provided meeting notes and documents.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Handling
+        const equipmentData = [
+            { name: "高機能スチームコンベクションオーブン", purpose: "焼成の自動化・均一化" },
+            { name: "ドウコンディショナー (推定)", purpose: "発酵管理の無人化・長時間化" },
+            { name: "急速冷凍機 (ブラストチラー)", purpose: "生産在庫のストック化・廃棄ロス削減" },
+            { name: "その他厨房機器一式", purpose: "見積書原本の項目を入力してください" }
+        ];
+
+        // Populate Equipment List
+        const listEl = document.getElementById('equipment-list');
+        equipmentData.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span class="font-semibold">${item.name}</span>: ${item.purpose}`;
+            listEl.appendChild(li);
+        });
+
+        // Chart 1: Growth Projections (Value Added)
+        const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: ['現在', '1年後', '2年後', '3年後', '4年後', '5年後'],
+                datasets: [{
+                    label: '付加価値額 (計画)',
+                    data: [3000, 3150, 3350, 3600, 3900, 4200], // Dummy data scaled for visual
+                    borderColor: '#D97706', // Amber-600
+                    backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + '万円 (想定)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: { display: true, drawBorder: false }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 2: Budget Allocation (Dummy Data based on typical bakery subsidy)
+        const ctxBudget = document.getElementById('budgetChart').getContext('2d');
+        new Chart(ctxBudget, {
+            type: 'doughnut',
+            data: {
+                labels: ['主要機械装置', '運搬・据付費', 'システム構築費', '専門家経費'],
+                datasets: [{
+                    data: [1200, 150, 100, 50], // Typical split
+                    backgroundColor: [
+                        '#D97706', // Amber
+                        '#F59E0B', // Light Amber
+                        '#92400E', // Dark Amber
+                        '#E5E7EB'  // Gray
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: { display: true, position: 'right', labels: { boxWidth: 10, font: { size: 10 } } }
+                }
+            }
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all content
+            ['overview', 'project', 'swot'].forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+                const btn = document.getElementById('tab-' + id);
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+
+            // Show selected
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+    </script>
+</body>
+</html>
